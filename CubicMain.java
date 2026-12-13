@@ -1,3 +1,4 @@
+import java.util.Locale;
 import java.util.Scanner;
 
 public class CubicMain {
@@ -9,11 +10,16 @@ public class CubicMain {
     public static void main(String[] args) {
         Tittle();
         double[] coefficient = new double[4];
-        Scanner sc = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in).useLocale(Locale.US); // desimal memakai titik, misalnya 2.5
 
         for (int i = 1; i < coefficient.length + 1; i++) {
             System.out.print("Masukan Koefisien ke-" + i + "= ");
             coefficient[i - 1] = sc.nextDouble();
+        }
+
+        if (coefficient[0] == 0) {
+            System.out.println("\nKoefisien ke-1 tidak boleh 0, karena persamaannya bukan kubik.");
+            return;
         }
 
         System.out.println("\n=== FUNGSI KUBIK ===");

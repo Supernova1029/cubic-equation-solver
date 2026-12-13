@@ -1,0 +1,49 @@
+# Cubic Equation Solver
+
+A small Java console program that finds all three roots of a cubic equation, real or complex:
+
+```
+ax^3 + bx^2 + cx + d = 0
+```
+
+## How it works
+
+The program uses the general cubic formula with `p = -b / 3a`, `q = p^3 + (bc - 3ad) / 6a^2` and `r = c / 3a`.
+The sign of `D = q^2 + (r - p^2)^3` decides which roots it looks for:
+
+| D | Roots |
+|---|---|
+| `D > 0` | one real root and two complex roots |
+| `D = 0` | real roots, at least two of them equal |
+| `D < 0` | three different real roots, found with cosines |
+
+Results are rounded to 4 decimal places.
+
+## Run it
+
+You need a JDK (Java 8 or newer).
+
+```
+javac CubicMain.java CubicMethods.java
+java CubicMain
+```
+
+Enter the four coefficients `a`, `b`, `c` and `d`. Use a dot for decimals, for example `2.5`. `a` cannot be 0.
+
+## Example
+
+```
+=== PROGRAM PENCARI AKAR KUBIK BERDASARKAN VANDERBILT ===
+Masukan Koefisien ke-1= 1
+Masukan Koefisien ke-2= -2.5
+Masukan Koefisien ke-3= 1
+Masukan Koefisien ke-4= 0
+
+=== FUNGSI KUBIK ===
+x^3 - 2.5x^2 + x
+
+=== HASIL AKAR ===
+Akar ke-1: 2
+Akar ke-2: 0
+Akar ke-3: 0.5
+```
