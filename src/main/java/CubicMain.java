@@ -3,12 +3,12 @@ import java.util.Scanner;
 
 public class CubicMain {
 
-    public static void Tittle() {
+    private static void printTitle() {
         System.out.println("=== PROGRAM PENCARI AKAR KUBIK BERDASARKAN VANDERBILT ===");
     }
 
     public static void main(String[] args) {
-        Tittle();
+        printTitle();
         double[] coefficient = new double[4];
         Scanner sc = new Scanner(System.in).useLocale(Locale.US); // desimal memakai titik, misalnya 2.5
 
@@ -25,7 +25,7 @@ public class CubicMain {
         System.out.println("\n=== FUNGSI KUBIK ===");
         System.out.println(CubicMethods.function(coefficient));
 
-        String[] hasil = CubicMethods.Solve_For_X(coefficient[0], coefficient[1], coefficient[2], coefficient[3]);
-        CubicMethods.Result(hasil);
+        String[] hasil = CubicMethods.solveForX(coefficient[0], coefficient[1], coefficient[2], coefficient[3]);
+        CubicMethods.printRoots(hasil);
     }
 }
