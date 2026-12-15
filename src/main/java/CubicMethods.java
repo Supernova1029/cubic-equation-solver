@@ -67,7 +67,9 @@ public class CubicMethods {
             double x2 = -u + p;
             akar[0] = format(x1);
             akar[1] = format(x2);
-            akar[2] = format(x2) + " (akar ganda)";
+            // Kalau u = 0, ketiga akarnya sama, misalnya (x - 2)^3
+            boolean rangkapTiga = format(x1).equals(format(x2));
+            akar[2] = format(x2) + (rangkapTiga ? " (akar rangkap tiga)" : " (akar ganda)");
         }
 
         else {
