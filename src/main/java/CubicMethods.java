@@ -36,7 +36,7 @@ public class CubicMethods {
         } return result.length() == 0 ? "0" : result.toString();
     }
 
-    public static String[] Solve_For_X(double a, double b, double c, double d) {
+    public static String[] solveForX(double a, double b, double c, double d) {
         double p = -b / (3 * a);
         double q = Math.pow(p, 3) + (b * c - 3 * a * d) / (6 * a * a);
         double r = c / (3 * a);
@@ -67,7 +67,9 @@ public class CubicMethods {
             double x2 = -u + p;
             akar[0] = format(x1);
             akar[1] = format(x2);
-            akar[2] = format(x2) + " (akar ganda)";
+            // Kalau u = 0, ketiga akarnya sama, misalnya (x - 2)^3
+            boolean rangkapTiga = format(x1).equals(format(x2));
+            akar[2] = format(x2) + (rangkapTiga ? " (akar rangkap tiga)" : " (akar ganda)");
         }
 
         else {
@@ -85,7 +87,7 @@ public class CubicMethods {
         return akar;
     }
 
-    public static void Result(String[] akar) {
+    public static void printRoots(String[] akar) {
         System.out.println("\n=== HASIL AKAR ===");
         for (int i = 0; i < akar.length; i = i + 1) {
             System.out.println("Akar ke-" + (i + 1) + ": " + akar[i]);
