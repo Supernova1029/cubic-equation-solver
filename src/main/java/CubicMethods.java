@@ -56,6 +56,10 @@ public class CubicMethods {
             double real = -(u + v) / 2 + p;
             double imajiner = (Math.sqrt(3) / 2) * (u - v);
 
+            // Bagian imajiner yang hilang saat dibulatkan berarti akarnya sebenarnya akar ganda yang real,
+            // misalnya (x + 3)^2 (x + 2.6), hanya saja D sedikit meleset dari nol karena galat pembulatan
+            if (format(imajiner).equals("0")) return realRoots(x1, real, real);
+
             akar[0] = format(x1);
             akar[1] = format(real) + " + " + format(imajiner) + "i";
             akar[2] = format(real) + " - " + format(imajiner) + "i";
@@ -65,26 +69,37 @@ public class CubicMethods {
             double u = Math.cbrt(q);
             double x1 = 2 * u + p;
             double x2 = -u + p;
-            akar[0] = format(x1);
-            akar[1] = format(x2);
-            // Kalau u = 0, ketiga akarnya sama, misalnya (x - 2)^3
-            boolean rangkapTiga = format(x1).equals(format(x2));
-            akar[2] = format(x2) + (rangkapTiga ? " (akar rangkap tiga)" : " (akar ganda)");
+            return realRoots(x1, x2, x2);
         }
 
         else {
-            double sudut = Math.acos(q / Math.sqrt(-Math.pow(r - p * p, 3)));
+            // Dibatasi ke [-1, 1] supaya galat pembulatan tidak membuat acos menghasilkan NaN
+            double cosSudut = Math.max(-1, Math.min(1, q / Math.sqrt(-Math.pow(r - p * p, 3))));
+            double sudut = Math.acos(cosSudut);
             double t = 2 * Math.sqrt(-(r - p * p));
 
             double x1 = t * Math.cos(sudut / 3) + p;
             double x2 = t * Math.cos((sudut + 2 * Math.PI) / 3) + p;
             double x3 = t * Math.cos((sudut + 4 * Math.PI) / 3) + p;
 
-            akar[0] = format(x1);
-            akar[1] = format(x2);
-            akar[2] = format(x3);
+            return realRoots(x1, x2, x3);
         }
         return akar;
+    }
+
+    // Tiga akar real. Akar yang sama setelah dibulatkan ditandai sebagai akar ganda atau rangkap tiga,
+    // karena di dekat akar kembar galat pembulatan bisa membuat D tidak tepat nol
+    private static String[] realRoots(double x1, double x2, double x3) {
+        String[] s = {format(x1), format(x2), format(x3)};
+        if (s[0].equals(s[1]) && s[1].equals(s[2])) {
+            s[2] += " (akar rangkap tiga)";
+            return s;
+        }
+        // Pindahkan pasangan yang sama ke posisi 2 dan 3
+        if (s[0].equals(s[1])) s = new String[]{s[2], s[1], s[0]};
+        else if (s[0].equals(s[2])) s = new String[]{s[1], s[0], s[2]};
+        if (s[1].equals(s[2])) s[2] += " (akar ganda)";
+        return s;
     }
 
     public static void printRoots(String[] akar) {
