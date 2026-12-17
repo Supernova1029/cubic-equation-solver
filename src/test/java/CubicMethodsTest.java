@@ -69,6 +69,20 @@ class CubicMethodsTest {
         assertRoots(CubicMethods.solveForX(1, 0, 0, 0), "0", "0", "0 (akar rangkap tiga)");
     }
 
+    // Akar ganda dengan koefisien desimal: galat pembulatan membuat D sedikit meleset dari nol
+
+    @Test
+    void doubleRootIsNotShownAsComplex() {
+        // (x + 3)^2 (x + 2.6), dulu tertulis "-3 + 0i" dan "-3 - 0i"
+        assertRoots(CubicMethods.solveForX(1, 8.6, 24.6, 23.4), "-2.6", "-3", "-3 (akar ganda)");
+    }
+
+    @Test
+    void doubleRootIsLabelled() {
+        // (x + 3)^2 (x + 2.7), dulu "-3" muncul dua kali tanpa tanda akar ganda
+        assertRoots(CubicMethods.solveForX(1, 8.7, 25.2, 24.3), "-2.7", "-3", "-3 (akar ganda)");
+    }
+
     // Tulisan fungsinya
 
     @Test
