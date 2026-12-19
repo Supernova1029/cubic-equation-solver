@@ -27,7 +27,14 @@ You need a JDK (17 or newer) and [Maven](https://maven.apache.org).
 mvn compile exec:java
 ```
 
-Enter the four coefficients `a`, `b`, `c` and `d`. Use a dot for decimals, for example `2.5`. `a` cannot be 0.
+Enter the four coefficients `a`, `b`, `c` and `d`. Decimals can use a dot or a comma (`2.5` or `2,5`). `a` cannot be 0.
+If something is not a number, the program asks for it again.
+
+You can also give the coefficients straight away:
+
+```
+mvn compile exec:java -Dexec.args="1 -6 11 -6"
+```
 
 To run the tests:
 

@@ -4,6 +4,7 @@ import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 class CubicMethodsTest {
 
@@ -91,5 +92,28 @@ class CubicMethodsTest {
         assertEquals("-x^3 + 5", CubicMethods.function(new double[]{-1, 0, 0, 5}));
         assertEquals("2x^3 - 3x^2 - 1", CubicMethods.function(new double[]{2, -3, 0, -1}));
         assertEquals("0.3333x^3 + x - 1", CubicMethods.function(new double[]{1.0 / 3, 0, 1, -1}));
+    }
+
+    // Membaca koefisien yang diketik
+
+    @Test
+    void readsNumbers() {
+        assertEquals(2.0, CubicMethods.parseCoefficient("2"));
+        assertEquals(-2.5, CubicMethods.parseCoefficient(" -2.5 "));
+        assertEquals(2.5, CubicMethods.parseCoefficient("2,5"));
+        assertEquals(0.5, CubicMethods.parseCoefficient(".5"));
+        assertEquals(1500.0, CubicMethods.parseCoefficient("1.5e3"));
+        assertEquals(3.0, CubicMethods.parseCoefficient("+3"));
+    }
+
+    @Test
+    void rejectsTextThatIsNotANumber() {
+        assertNull(CubicMethods.parseCoefficient(""));
+        assertNull(CubicMethods.parseCoefficient("abc"));
+        assertNull(CubicMethods.parseCoefficient("1 2"));
+        assertNull(CubicMethods.parseCoefficient("NaN"));
+        assertNull(CubicMethods.parseCoefficient("Infinity"));
+        assertNull(CubicMethods.parseCoefficient("2d"));
+        assertNull(CubicMethods.parseCoefficient("1e999"));
     }
 }

@@ -8,6 +8,18 @@ public class CubicMethods {
         return rounded.signum() == 0 ? "0" : rounded.stripTrailingZeros().toPlainString();
     }
 
+    /**
+     * Membaca satu koefisien. Koma juga diterima sebagai tanda desimal (2,5 sama dengan 2.5).
+     * Mengembalikan null kalau teksnya bukan angka, atau angkanya tak hingga.
+     */
+    public static Double parseCoefficient(String text) {
+        String t = text.trim().replace(',', '.');
+        // Double.parseDouble juga menerima "NaN", "Infinity" dan akhiran seperti "2d", jadi dicek dulu
+        if (!t.matches("[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?")) return null;
+        double value = Double.parseDouble(t);
+        return Double.isFinite(value) ? value : null;
+    }
+
     public static String function(double[] coefficient) {
         StringBuilder result = new StringBuilder();
         for (int i = 0; i < coefficient.length; i++) {
